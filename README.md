@@ -55,6 +55,28 @@ O banco de dados relacional foi estritamente normalizado (3NF) usando SQLAlchemy
 
 ---
 
+## 🧩 O que o sistema faz
+
+| Módulo | Na prática |
+|---|---|
+| 📊 **Painel do estoque** | Valor em estoque pelo custo médio, itens abaixo do mínimo, lotes a vencer, consumo dos últimos 30 dias e quantos dias o estoque dura no ritmo atual |
+| 🏷️ **Produtos** | Código, código de barras, local na prateleira, unidade (UN, KG, L, M…), mínimo, máximo, prazo de reposição e fornecedores |
+| 🔄 **Movimentações** | Dez tipos de entrada e saída (compra, produção, devolução, consumo por setor, venda, perda, ajuste, transferência), com quantidades decimais |
+| ⏳ **Lotes e validade** | Saldo por lote; as saídas usam primeiro o que vence antes e o sistema avisa o que está perto de vencer |
+| 🔢 **Números de série** | Para notebooks, ferramentas e equipamentos: cada série tem histórico de entrada e saída |
+| 🧰 **Kits** | A saída de um kit baixa todos os componentes de uma vez, ou nada se faltar algum |
+| 🛒 **Compras** | Pedido do rascunho ao recebimento, inteiro ou parcial; o custo médio se atualiza sozinho |
+| 🧾 **Importação de NF-e** | Envia o XML, confere os itens e confirma: fornecedor e produtos novos são cadastrados e a mesma nota nunca entra duas vezes |
+| 💡 **Sugestão de compra** | Calcula quanto comprar pelo consumo recente e pelo prazo de reposição e monta um pedido por fornecedor |
+| 📋 **Inventário** | Folha de contagem por categoria ou corredor; a diferença vira ajuste numa única operação |
+| 📈 **Relatórios** | Posição do estoque, consumo por departamento e centro de custo, validades, curva ABC e mínimo sugerido |
+| 🏷️ **Etiquetas e avisos** | Etiqueta com código de barras (Code 128) para a prateleira e alertas de estoque baixo e validade |
+
+**Para quem:** almoxarifados de empresas, indústrias, hospitais, escolas, construtoras e comércios.
+Banco **MySQL** (ou SQLite para testar), licença acompanhada pela **[Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas)**.
+
+---
+
 ## 🛡️ Stack Tecnológica & Infraestrutura
 
 *   **Linguagem & Web Framework:** Python 3.11, Flask 3.0.0
