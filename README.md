@@ -74,9 +74,9 @@ O banco de dados relacional foi estritamente normalizado (3NF) usando SQLAlchemy
 
 Implantação com a cara da sua empresa e suporte direto comigo.
 
-<a href="https://wa.me/5579998500905?text=Ol%C3%A1%20Heitor%21%20Vi%20o%20Nexora%20Estoque%20no%20GitHub%20e%20quero%20saber%20mais."><img src="https://img.shields.io/badge/Falar_no_WhatsApp-22ff88?style=for-the-badge&logo=whatsapp&logoColor=05030f"></a>
-<a href="https://heitorfmelo.github.io"><img src="https://img.shields.io/badge/Portfólio_3D-8b5cf6?style=for-the-badge&logo=threedotjs&logoColor=white"></a>
-<a href="https://github.com/heitorfmelo"><img src="https://img.shields.io/badge/Outros_produtos_Nexora-05030f?style=for-the-badge&logo=github&logoColor=00e5ff"></a>
+<a href="https://wa.me/5579998500905?text=Ol%C3%A1%20Heitor%21%20Vi%20o%20Nexora%20Estoque%20no%20GitHub%20e%20quero%20saber%20mais."><img src="https://raw.githubusercontent.com/heitorfmelo/heitorfmelo/main/assets/btn/whatsapp.svg" alt="Falar no WhatsApp" height="56"></a>
+<a href="https://heitorfmelo.github.io"><img src="https://raw.githubusercontent.com/heitorfmelo/heitorfmelo/main/assets/btn/portfolio.svg" alt="Portfólio 3D" height="56"></a>
+<a href="https://github.com/heitorfmelo"><img src="https://raw.githubusercontent.com/heitorfmelo/heitorfmelo/main/assets/btn/github.svg" alt="Todos os produtos" height="56"></a>
 
 <sub>© Nexora Team · Heitor Freitas Melo · Todos os direitos reservados. Repositório vitrine: o código-fonte não é público.</sub>
 
