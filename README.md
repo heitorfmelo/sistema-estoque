@@ -1,4 +1,6 @@
-# 📦 Nexora Estoque - Sistema Inteligente de Gestão de Estoque
+<a href="https://heitorfmelo.github.io"><img src="./assets/banner.svg" alt="Nexora Estoque" width="100%"></a>
+
+# 📦 Nexora Estoque · Gestão Inteligente de Estoque e Compras
 
 ![Status](https://img.shields.io/badge/Status-Em_Produ%C3%A7%C3%A3o-success?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python&logoColor=white)
@@ -63,3 +65,19 @@ O banco de dados relacional foi estritamente normalizado (3NF) usando SQLAlchemy
 
 ---
 *Para dúvidas técnicas sobre a implementação da inteligência de reposição, as transações em banco de dados para os itens serializados, ou o design de rotas do Flask, eu estou disponível para discussões aprofundadas.*
+
+---
+
+<div align="center">
+
+### 💬 Quer o Nexora Estoque na sua empresa?
+
+Implantação com a cara da sua empresa e suporte direto comigo.
+
+<a href="https://wa.me/5579998500905?text=Ol%C3%A1%20Heitor%21%20Vi%20o%20Nexora%20Estoque%20no%20GitHub%20e%20quero%20saber%20mais."><img src="https://img.shields.io/badge/Falar_no_WhatsApp-22ff88?style=for-the-badge&logo=whatsapp&logoColor=05030f"></a>
+<a href="https://heitorfmelo.github.io"><img src="https://img.shields.io/badge/Portfólio_3D-8b5cf6?style=for-the-badge&logo=threedotjs&logoColor=white"></a>
+<a href="https://github.com/heitorfmelo"><img src="https://img.shields.io/badge/Outros_produtos_Nexora-05030f?style=for-the-badge&logo=github&logoColor=00e5ff"></a>
+
+<sub>© Nexora Team · Heitor Freitas Melo · Todos os direitos reservados. Repositório vitrine: o código-fonte não é público.</sub>
+
+</div>
