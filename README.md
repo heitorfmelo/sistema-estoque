@@ -67,7 +67,14 @@ Banco **MySQL** (ou SQLite para testar), licença acompanhada pela **[Nexora Lic
 
 ## ✅ Qualidade
 
-**262 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios, e os fluxos completos são testados do começo ao fim.
+**270 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios, e os fluxos completos são testados do começo ao fim.
+
+### 🆕 Novidades (dezembro de 2026)
+
+- Excluir usuário agora é excluir de verdade: quem não tem histórico é apagado; quem tem some das listas, perde o acesso e aparece como "(excluído)" no que já registrou.
+- Teste de carga com volume de empresa grande (150 mil movimentações) e 100 e depois 1.000 pessoas usando ao mesmo tempo, sem nenhum erro.
+- Telas mais rápidas com volume grande: movimentações de 0,5 s para 0,03 s, validade de 1,1 s para 0,1 s e avisos de 0,7 s para 0,1 s.
+- Alerta de tela lenta: se alguma tela demorar, o responsável é avisado antes de o cliente reclamar.
 
 ---
 
