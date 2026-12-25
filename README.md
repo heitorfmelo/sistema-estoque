@@ -2,10 +2,11 @@
 
 # 📦 Nexora Estoque · Gestão Inteligente de Estoque e Compras
 
-![Status](https://img.shields.io/badge/Status-Em_Produ%C3%A7%C3%A3o-success?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Framework-Flask_3.0-black?style=for-the-badge&logo=flask&logoColor=white)
-![Database](https://img.shields.io/badge/Database-Relational_ORM-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![Status](https://img.shields.io/badge/Dispon%C3%ADvel-22ff88?style=for-the-badge&labelColor=0a0720)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white&style=for-the-badge&labelColor=0a0720)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=for-the-badge&labelColor=0a0720)
 
 > **Aviso:** Este é um repositório vitrine. O código-fonte desta aplicação é mantido em repositório privado por questões de propriedade intelectual. Este documento descreve a arquitetura, a modelagem de dados e as decisões de engenharia aplicadas no desenvolvimento do ERP.
 
@@ -17,6 +18,7 @@
 <tr><td width="50%" valign="top"><img src="docs/telas/estoque_painel.jpg" alt="Painel: valor do estoque, itens a repor, lotes a vencer e consumo por setor" width="100%"><br><sub>Painel: valor do estoque, itens a repor, lotes a vencer e consumo por setor</sub></td><td width="50%" valign="top"><img src="docs/telas/estoque_produto.jpg" alt="Ficha do produto com régua de nível, gráfico do saldo, lotes e últimas compras" width="100%"><br><sub>Ficha do produto com régua de nível, gráfico do saldo, lotes e últimas compras</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/estoque_mov.jpg" alt="Nova movimentação com busca por nome, código ou leitor de código de barras" width="100%"><br><sub>Nova movimentação com busca por nome, código ou leitor de código de barras</sub></td><td width="50%" valign="top"><img src="docs/telas/estoque_sugestao.jpg" alt="Sugestão de compra que gera um pedido por fornecedor" width="100%"><br><sub>Sugestão de compra que gera um pedido por fornecedor</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/estoque_validade.jpg" alt="Lotes vencidos e a vencer, com baixa por perda" width="100%"><br><sub>Lotes vencidos e a vencer, com baixa por perda</sub></td><td width="50%" valign="top"><img src="docs/telas/estoque_abc.jpg" alt="Curva ABC e estoque mínimo sugerido pelo consumo real" width="100%"><br><sub>Curva ABC e estoque mínimo sugerido pelo consumo real</sub></td></tr>
+<tr><td colspan="2" valign="top"><img src="docs/telas/estoque_diagnostico.jpg" alt="Diagnóstico: erros com código, testes do servidor e a última cópia de segurança" width="100%"><br><sub>Diagnóstico: erros com código, testes do servidor e a última cópia de segurança</sub></td></tr>
 </table>
 
 ---
@@ -39,7 +41,7 @@
 
 ## 🛠️ Stack
 
-`Python` • `Flask` • `Flask-SQLAlchemy` • `Flask-Migrate (Alembic)` • `Flask-Login` • `Flask-WTF` • `MySQL` (ou SQLite para testar) • `xmltodict` • `python-barcode` • `cryptography (Ed25519)` • `Flask-Compress` • `Chart.js` • `Gunicorn` (Linux) • `Waitress` (Windows) • `Pytest`
+`TypeScript` • `Node.js` • `NestJS` • `Prisma` • `PostgreSQL` • `Next.js 16` • `React 19` • `Tailwind CSS` • `shadcn/ui` • `Chart.js` • `Code 128` • `Ed25519` • `Docker Compose` • `Vitest` • `Playwright` • `axe-core` • `GitHub Actions`
 
 ---
 
@@ -59,22 +61,28 @@
 | 📋 **Inventário** | Folha de contagem por categoria ou corredor; a diferença vira ajuste numa única operação |
 | 📈 **Relatórios** | Posição do estoque, consumo por departamento e centro de custo, validades, curva ABC e mínimo sugerido |
 | 🏷️ **Etiquetas e avisos** | Etiqueta com código de barras (Code 128) para a prateleira e alertas de estoque baixo e validade |
+| 🩺 **Diagnóstico** | Cada erro ganha um código e o administrador vê o que falhou, em qual tela e quantas vezes; testa o servidor na hora e copia tudo para o suporte |
 
 **Para quem:** almoxarifados de empresas, indústrias, hospitais, escolas, construtoras e comércios.
-Banco **MySQL** (ou SQLite para testar), licença acompanhada pela **[Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas)**.
+Banco **PostgreSQL**, licença acompanhada pela **[Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas)**.
 
 ---
 
 ## ✅ Qualidade
 
-**270 testes automatizados**, revisados em dezembro de 2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios, e os fluxos completos são testados do começo ao fim.
+**1.388 testes automatizados** (1.350 no servidor e 38 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
+
+Antes de cada versão eu ataco o próprio sistema: nas **129 tentativas** feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
 
 ### 🆕 Novidades (dezembro de 2026)
 
+- **Reescrito em TypeScript**, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
+- **Tela de Diagnóstico**, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
+- Teste de estresse com 300 mil movimentações e 6 mil produtos, com 600 pessoas usando ao mesmo tempo, sem nenhum erro.
+- Exportar 300 mil movimentações para planilha caiu de 56 s para 9 s.
+- Banco desligado no meio do uso: o sistema avisa, volta sozinho em menos de um segundo e o saldo continua certo.
+- Cópia de segurança diária com restauração testada, e tudo sobe com `docker compose up`.
 - Excluir usuário agora é excluir de verdade: quem não tem histórico é apagado; quem tem some das listas, perde o acesso e aparece como "(excluído)" no que já registrou.
-- Teste de carga com volume de empresa grande (150 mil movimentações) e 100 e depois 1.000 pessoas usando ao mesmo tempo, sem nenhum erro.
-- Telas mais rápidas com volume grande: movimentações de 0,5 s para 0,03 s, validade de 1,1 s para 0,1 s e avisos de 0,7 s para 0,1 s.
-- Alerta de tela lenta: se alguma tela demorar, o responsável é avisado antes de o cliente reclamar.
 
 ---
 
