@@ -1,6 +1,6 @@
 <a href="https://heitorfmelo.github.io"><img src="./assets/banner.svg" alt="Nexora Estoque" width="100%"></a>
 
-# 📦 Nexora Estoque · Gestão Inteligente de Estoque e Compras
+# Nexora Estoque · Estoque e compras para empresas
 
 ![Status](https://img.shields.io/badge/Dispon%C3%ADvel-22ff88?style=for-the-badge&labelColor=0a0720)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge&labelColor=0a0720)
@@ -8,11 +8,11 @@
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white&style=for-the-badge&labelColor=0a0720)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=for-the-badge&labelColor=0a0720)
 
-> **Aviso:** Este é um repositório vitrine. O código-fonte desta aplicação é mantido em repositório privado por questões de propriedade intelectual. Este documento descreve a arquitetura, a modelagem de dados e as decisões de engenharia aplicadas no desenvolvimento do ERP.
+> Repositório vitrine. O código-fonte é privado. Aqui estão as telas, o que o sistema faz e as decisões técnicas.
 
 ---
 
-## 📸 Telas
+## Telas
 
 <table>
 <tr><td width="50%" valign="top"><img src="docs/telas/estoque_painel.jpg" alt="Painel: valor do estoque, itens a repor, lotes a vencer e consumo por setor" width="100%"><br><sub>Painel: valor do estoque, itens a repor, lotes a vencer e consumo por setor</sub></td><td width="50%" valign="top"><img src="docs/telas/estoque_produto.jpg" alt="Ficha do produto com régua de nível, gráfico do saldo, lotes e últimas compras" width="100%"><br><sub>Ficha do produto com régua de nível, gráfico do saldo, lotes e últimas compras</sub></td></tr>
@@ -23,61 +23,61 @@
 
 ---
 
-## 🧠 Engenharia
+## Engenharia
 
-* **Saldo nunca editado à mão:** o estoque é a soma das movimentações, e cada uma guarda tipo, quem fez, quando e o setor de destino. Correções entram como ajuste.
-* **Operações com vários itens gravam tudo ou nada** (kits, recebimento de compra, inventário), sem deixar o estoque pela metade.
-* **Importação de NF-e pelo XML** com o fornecedor identificado pelo CNPJ e os itens ligados pelo código do fornecedor; a mesma nota nunca entra duas vezes.
-* **Reposição pelo consumo real:** sugestão de compra pelo consumo recente e pelo prazo de reposição, curva ABC e estoque mínimo sugerido.
-* **Planilhas exportadas sem risco:** um texto começando com "=" vira texto, nunca fórmula no Excel.
+* Saldo nunca editado à mão: o estoque é a soma das movimentações, e cada uma guarda tipo, quem fez, quando e o setor de destino. Correções entram como ajuste.
+* Operações com vários itens gravam tudo ou nada (kits, recebimento de compra, inventário), sem deixar o estoque pela metade.
+* Importação de NF-e pelo XML com o fornecedor identificado pelo CNPJ e os itens ligados pelo código do fornecedor; a mesma nota nunca entra duas vezes.
+* Reposição pelo consumo real: sugestão de compra pelo consumo recente e pelo prazo de reposição, curva ABC e estoque mínimo sugerido.
+* Planilhas exportadas sem risco: um texto começando com "=" vira texto, nunca fórmula no Excel.
 
-## 🔐 Segurança
+## Segurança
 
 * Perfis de acesso, proteção CSRF, senhas criptografadas e login que trava após senhas erradas, por conta e pela conexão real.
 * Conta desativada perde o acesso na hora, e trocar a senha derruba os acessos abertos em outros aparelhos.
 * Aviso por e-mail ao administrador: login bloqueado, administrador entrando de uma rede nova e senha alterada.
-* Só o domínio oficial responde, sistema fora do Google e licença acompanhada pela **[Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas)**.
+* Só o domínio oficial responde, sistema fora do Google e licença acompanhada pela [Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas).
 * Páginas de Privacidade, Termos de uso e Acessibilidade, com a empresa cliente como dona dos dados.
 
-## 🛠️ Stack
+## Stack
 
 `TypeScript` • `Node.js` • `NestJS` • `Prisma` • `PostgreSQL` • `Next.js 16` • `React 19` • `Tailwind CSS` • `shadcn/ui` • `Chart.js` • `Code 128` • `Ed25519` • `Docker Compose` • `Vitest` • `Playwright` • `axe-core` • `GitHub Actions`
 
 ---
 
-## 🧩 O que o sistema faz
+## O que o sistema faz
 
 | Módulo | Na prática |
 |---|---|
-| 📊 **Painel do estoque** | Valor em estoque pelo custo médio, itens abaixo do mínimo, lotes a vencer, consumo dos últimos 30 dias e quantos dias o estoque dura no ritmo atual |
-| 🏷️ **Produtos** | Código, código de barras, local na prateleira, unidade (UN, KG, L, M…), mínimo, máximo, prazo de reposição e fornecedores |
-| 🔄 **Movimentações** | Dez tipos de entrada e saída (compra, produção, devolução, consumo por setor, venda, perda, ajuste, transferência), com quantidades decimais |
-| ⏳ **Lotes e validade** | Saldo por lote; as saídas usam primeiro o que vence antes e o sistema avisa o que está perto de vencer |
-| 🔢 **Números de série** | Para notebooks, ferramentas e equipamentos: cada série tem histórico de entrada e saída |
-| 🧰 **Kits** | A saída de um kit baixa todos os componentes de uma vez, ou nada se faltar algum |
-| 🛒 **Compras** | Pedido do rascunho ao recebimento, inteiro ou parcial; o custo médio se atualiza sozinho |
-| 🧾 **Importação de NF-e** | Envia o XML, confere os itens e confirma: fornecedor e produtos novos são cadastrados e a mesma nota nunca entra duas vezes |
-| 💡 **Sugestão de compra** | Calcula quanto comprar pelo consumo recente e pelo prazo de reposição e monta um pedido por fornecedor |
-| 📋 **Inventário** | Folha de contagem por categoria ou corredor; a diferença vira ajuste numa única operação |
-| 📈 **Relatórios** | Posição do estoque, consumo por departamento e centro de custo, validades, curva ABC e mínimo sugerido |
-| 🏷️ **Etiquetas e avisos** | Etiqueta com código de barras (Code 128) para a prateleira e alertas de estoque baixo e validade |
-| 🩺 **Diagnóstico** | Cada erro ganha um código e o administrador vê o que falhou, em qual tela e quantas vezes; testa o servidor na hora e copia tudo para o suporte |
+| Painel do estoque | Valor em estoque pelo custo médio, itens abaixo do mínimo, lotes a vencer, consumo dos últimos 30 dias e quantos dias o estoque dura no ritmo atual |
+| Produtos | Código, código de barras, local na prateleira, unidade (UN, KG, L, M…), mínimo, máximo, prazo de reposição e fornecedores |
+| Movimentações | Dez tipos de entrada e saída (compra, produção, devolução, consumo por setor, venda, perda, ajuste, transferência), com quantidades decimais |
+| Lotes e validade | Saldo por lote; as saídas usam primeiro o que vence antes e o sistema avisa o que está perto de vencer |
+| Números de série | Para notebooks, ferramentas e equipamentos: cada série tem histórico de entrada e saída |
+| Kits | A saída de um kit baixa todos os componentes de uma vez, ou nada se faltar algum |
+| Compras | Pedido do rascunho ao recebimento, inteiro ou parcial; o custo médio se atualiza sozinho |
+| Importação de NF-e | Envia o XML, confere os itens e confirma: fornecedor e produtos novos são cadastrados e a mesma nota nunca entra duas vezes |
+| Sugestão de compra | Calcula quanto comprar pelo consumo recente e pelo prazo de reposição e monta um pedido por fornecedor |
+| Inventário | Folha de contagem por categoria ou corredor; a diferença vira ajuste numa única operação |
+| Relatórios | Posição do estoque, consumo por departamento e centro de custo, validades, curva ABC e mínimo sugerido |
+| Etiquetas e avisos | Etiqueta com código de barras (Code 128) para a prateleira e alertas de estoque baixo e validade |
+| Diagnóstico | Cada erro ganha um código e o administrador vê o que falhou, em qual tela e quantas vezes; testa o servidor na hora e copia tudo para o suporte |
 
-**Para quem:** almoxarifados de empresas, indústrias, hospitais, escolas, construtoras e comércios.
-Banco **PostgreSQL**, licença acompanhada pela **[Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas)**.
+Para quem: almoxarifados de empresas, indústrias, hospitais, escolas, construtoras e comércios.
+Banco PostgreSQL, licença acompanhada pela [Nexora Licenças](https://github.com/heitorfmelo/nexora-licencas).
 
 ---
 
-## ✅ Qualidade
+## Qualidade
 
-**1.388 testes automatizados** (1.350 no servidor e 38 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
+1.388 testes automatizados (1.350 no servidor e 38 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
 
-Antes de cada versão eu ataco o próprio sistema: nas **129 tentativas** feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
+Antes de cada versão eu ataco o próprio sistema: nas 129 tentativas feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
 
-### 🆕 Novidades (dezembro de 2026)
+### Novidades (dezembro de 2026)
 
-- **Reescrito em TypeScript**, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
-- **Tela de Diagnóstico**, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
+- Reescrito em TypeScript, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
+- Tela de Diagnóstico, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
 - Teste de estresse com 300 mil movimentações e 6 mil produtos, com 600 pessoas usando ao mesmo tempo, sem nenhum erro.
 - Exportar 300 mil movimentações para planilha caiu de 56 s para 9 s.
 - Banco desligado no meio do uso: o sistema avisa, volta sozinho em menos de um segundo e o saldo continua certo.
@@ -88,7 +88,7 @@ Antes de cada versão eu ataco o próprio sistema: nas **129 tentativas** feitas
 
 <div align="center">
 
-### 💬 Quer o Nexora Estoque na sua empresa?
+### Quer o Nexora Estoque na sua empresa?
 
 Implantação com a cara da sua empresa e suporte direto comigo.
 
@@ -96,7 +96,7 @@ Implantação com a cara da sua empresa e suporte direto comigo.
 <a href="https://heitorfmelo.github.io"><img src="https://raw.githubusercontent.com/heitorfmelo/heitorfmelo/main/assets/btn/portfolio.svg" alt="Portfólio 3D" height="56"></a>
 <a href="https://github.com/heitorfmelo"><img src="https://raw.githubusercontent.com/heitorfmelo/heitorfmelo/main/assets/btn/github.svg" alt="Todos os produtos" height="56"></a>
 
-**[💬 Chamar no WhatsApp](https://wa.me/5579998500905?text=Ol%C3%A1%2C%20Heitor!%20Vim%20pelo%20GitHub%20(vitrine%20do%20Nexora%20Estoque)%20e%20quero%20saber%20mais%20sobre%20o%20Nexora%20Estoque.) · [🌐 Abrir o portfólio 3D](https://heitorfmelo.github.io) · [🧊 Ver todos os produtos](https://github.com/heitorfmelo)**
+[Chamar no WhatsApp](https://wa.me/5579998500905?text=Ol%C3%A1%2C%20Heitor!%20Vim%20pelo%20GitHub%20(vitrine%20do%20Nexora%20Estoque)%20e%20quero%20saber%20mais%20sobre%20o%20Nexora%20Estoque.) · [Abrir o portfólio 3D](https://heitorfmelo.github.io) · [Ver todos os produtos](https://github.com/heitorfmelo)
 
 <sub>© Nexora Team · Heitor Freitas Melo · Todos os direitos reservados. Repositório vitrine: o código-fonte não é público.</sub>
 
