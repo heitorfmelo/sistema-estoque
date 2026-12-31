@@ -18,6 +18,7 @@
 <tr><td width="50%" valign="top"><img src="docs/telas/estoque_painel.jpg" alt="Painel: valor do estoque, itens a repor, lotes a vencer e consumo por setor" width="100%"><br><sub>Painel: valor do estoque, itens a repor, lotes a vencer e consumo por setor</sub></td><td width="50%" valign="top"><img src="docs/telas/estoque_produto.jpg" alt="Ficha do produto com régua de nível, gráfico do saldo, lotes e últimas compras" width="100%"><br><sub>Ficha do produto com régua de nível, gráfico do saldo, lotes e últimas compras</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/estoque_mov.jpg" alt="Nova movimentação com busca por nome, código ou leitor de código de barras" width="100%"><br><sub>Nova movimentação com busca por nome, código ou leitor de código de barras</sub></td><td width="50%" valign="top"><img src="docs/telas/estoque_sugestao.jpg" alt="Sugestão de compra que gera um pedido por fornecedor" width="100%"><br><sub>Sugestão de compra que gera um pedido por fornecedor</sub></td></tr>
 <tr><td width="50%" valign="top"><img src="docs/telas/estoque_validade.jpg" alt="Lotes vencidos e a vencer, com baixa por perda" width="100%"><br><sub>Lotes vencidos e a vencer, com baixa por perda</sub></td><td width="50%" valign="top"><img src="docs/telas/estoque_abc.jpg" alt="Curva ABC e estoque mínimo sugerido pelo consumo real" width="100%"><br><sub>Curva ABC e estoque mínimo sugerido pelo consumo real</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/telas/estoque_cotacao.jpg" alt="Cotação por link: cada fornecedor responde pelo celular e o menor preço já vem escolhido" width="100%"><br><sub>Cotação por link: cada fornecedor responde pelo celular e o menor preço já vem escolhido</sub></td><td width="50%" valign="top"><img src="docs/telas/estoque_celular.jpg" alt="No celular: o preço do fornecedor, a contagem pela câmera e a requisição do setor" width="100%"><br><sub>No celular: o preço do fornecedor, a contagem pela câmera e a requisição do setor</sub></td></tr>
 <tr><td colspan="2" valign="top"><img src="docs/telas/estoque_diagnostico.jpg" alt="Diagnóstico: erros com código, testes do servidor e a última cópia de segurança" width="100%"><br><sub>Diagnóstico: erros com código, testes do servidor e a última cópia de segurança</sub></td></tr>
 </table>
 
@@ -61,6 +62,10 @@
 | Inventário | Folha de contagem por categoria ou corredor; a diferença vira ajuste numa única operação |
 | Relatórios | Posição do estoque, consumo por departamento e centro de custo, validades, curva ABC e mínimo sugerido |
 | Etiquetas e avisos | Etiqueta com código de barras (Code 128) para a prateleira e alertas de estoque baixo e validade |
+| Requisição de material | O setor pede, o gestor aprova ou recusa com o motivo e o almoxarifado entrega tudo ou em partes, com o nome de quem levou |
+| Cotação por link | O fornecedor preenche o preço no celular, sem criar conta; o sistema compara, marca o menor e cria os pedidos |
+| Câmera do celular | Lê o código de barras na saída e na contagem, uma etiqueta atrás da outra |
+| Resumo da semana | E-mail de segunda-feira com o que acabou, o que está no mínimo, o que vai vencer e quanto saiu |
 | Diagnóstico | Cada erro ganha um código e o administrador vê o que falhou, em qual tela e quantas vezes; testa o servidor na hora e copia tudo para o suporte |
 
 Para quem: almoxarifados de empresas, indústrias, hospitais, escolas, construtoras e comércios.
@@ -70,12 +75,14 @@ Banco PostgreSQL, licença acompanhada pela [Nexora Licenças](https://github.co
 
 ## Qualidade
 
-1.388 testes automatizados (1.350 no servidor e 38 no navegador, no computador e no celular), rodados em 25/12/2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
+1.601 testes automatizados, no servidor e no navegador (computador e celular), rodados em 31/12/2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
 
-Antes de cada versão eu ataco o próprio sistema: nas 129 tentativas feitas contra os cinco sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
+Antes de cada versão eu ataco o próprio sistema: nas 355 tentativas feitas contra os seis sistemas web da Nexora, todas foram barradas. Nenhuma biblioteca com falha conhecida (`npm audit`) e nenhuma violação de acessibilidade (`axe-core`).
 
 ### Novidades (dezembro de 2026)
 
+- Requisição de material com aprovação, cotação por link com vários fornecedores e contagem contínua pela câmera do celular.
+- Ações em lote nas listas, busca em tudo com `Ctrl+K` e entrada em duas etapas para quem quiser ligar.
 - Reescrito em TypeScript, com Next.js 16, React 19, NestJS, Prisma e PostgreSQL. O visual e todas as funções foram mantidos e conferidos tela a tela.
 - Tela de Diagnóstico, só para o administrador: cada erro com um código, testes do servidor na hora, telas lentas e a última cópia de segurança. Não guarda nome, IP nem o que a pessoa digitou, e some em 90 dias.
 - Teste de estresse com 300 mil movimentações e 6 mil produtos, com 600 pessoas usando ao mesmo tempo, sem nenhum erro.
