@@ -73,6 +73,23 @@ Banco PostgreSQL, licença acompanhada pela [Nexora Licenças](https://github.co
 
 ---
 
+## O comercial
+
+<table>
+<tr>
+<td width="34%" valign="top"><a href="https://www.instagram.com/_nexorateam/"><img src="docs/telas/comercial.jpg" alt="Capa do comercial do Nexora Estoque" width="100%"></a></td>
+<td valign="middle">
+
+O café acabou e ninguém avisou, e a planilha ainda diz que tem doze. O comercial começa no galpão escuro e, quando a luz acende, o sistema aparece em uso: a baixa pelo celular, o aviso de estoque mínimo, a cotação por link e a nota fiscal que entra pelo arquivo.
+
+Fiz o vídeo do roteiro ao som: cenário, luz e câmera em 3D no Blender, e a tela é a do sistema funcionando, com dados fictícios.
+
+[Assistir no Instagram @_nexorateam](https://www.instagram.com/_nexorateam/)
+
+</td>
+</tr>
+</table>
+
 ## Qualidade
 
 1.601 testes automatizados, no servidor e no navegador (computador e celular), rodados em 31/12/2026. Cada tela é aberta com cada perfil (sem login, operador, gestor, auditor e administrador) para conferir quem entra e quem é barrado, inclusive nos envios.
